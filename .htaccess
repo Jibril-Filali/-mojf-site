@@ -1,0 +1,16 @@
+# Configuration Apache de l'hébergement (copiée dans out/ au build).
+
+# Page 404 générée par Next.js
+ErrorDocument 404 /404.html
+
+# Fichiers de _next/static : leur nom contient un hash, ils peuvent être mis en cache un an
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+# À activer une fois le certificat SSL actif sur mojf.fr (sinon boucle de redirection) :
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
